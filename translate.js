@@ -1,42 +1,62 @@
-var language = "pt-br";
-// var language = "en-us";
+// var language = "pt-br";
+var language = "en-us";
 
 const intl = {
   config_h2: {
-    "pt-br": "Configuração do relógio",
-    "en-us": "Clock config",
-  },
-  clock_config_A: {
-    "pt-br": "Tempo relógio A",
-    "en-us": "Team A clock time",
-  },
-  clock_config_B: {
-    "pt-br": "Tempo relógio B",
-    "en-us": "Team B clock time",
+    "pt-br": "Configurações gerais",
+    "en-us": "General settings",
   },
   clock_config_penalty: {
-    "pt-br": "Tempo penalidade",
+    "pt-br": "Tempo da penalidade",
     "en-us": "Penalty time",
   },
-  clock_config_submit: {
-    "pt-br": "Aplicar",
-    "en-us": "Reset",
+  teams_config_label: {
+    "pt-br": "Times",
+    "en-us": "Teams",
   },
-  team_A_name: {
-    "pt-br": "Time A",
-    "en-us": "Team A",
+  add_team: {
+    "pt-br": "Adicionar time",
+    "en-us": "Add team",
   },
-  team_B_name: {
-    "pt-br": "Time B",
-    "en-us": "Team B",
+  next_game: {
+    "pt-br": "Proximo jogo",
+    "en-us": "Next game",
   },
-  penalties_A: {
-    "pt-br": "Penalidades: ",
-    "en-us": "Penalties: ",
+  reset_game: {
+    "pt-br": "Resetar dados da pagina",
+    "en-us": "Reset page data",
   },
-  penalties_B: {
-    "pt-br": "Penalidades: ",
-    "en-us": "Penalties: ",
+  penalties_label: {
+    "pt-br": "Penalidades",
+    "en-us": "Penalties",
+  },
+  score_label: {
+    "pt-br": "Vitórias",
+    "en-us": "Wins",
+  },
+  rounds_h2: {
+    "pt-br": "Rodadas",
+    "en-us": "Rounds",
+  },
+  round_winner_label: {
+    "pt-br": "Vencedor da rodada",
+    "en-us": "Round winner",
+  },
+  round_note_label: {
+    "pt-br": "Observação",
+    "en-us": "Note",
+  },
+  add_round: {
+    "pt-br": "Registrar rodada",
+    "en-us": "Add round",
+  },
+  toggle_history_show: {
+    "pt-br": "Ver histórico",
+    "en-us": "View history",
+  },
+  toggle_history_hide: {
+    "pt-br": "Ocultar histórico",
+    "en-us": "Hide history",
   },
   alert_game_has_ended: {
     "pt-br": "O jogo terminou!",
@@ -54,6 +74,58 @@ const intl = {
     "pt-br": "Os valores definidos para os relógios não são válidos!",
     "en-us": "Defined values are not valid for clock config!",
   },
+  alert_min_teams: {
+    "pt-br": "Mantenha pelo menos dois times.",
+    "en-us": "Keep at least two teams.",
+  },
+  alert_round_winner_required: {
+    "pt-br": "Selecione um vencedor da rodada.",
+    "en-us": "Select a round winner.",
+  },
+  dialog_confirm: {
+    "pt-br": "Confirmar",
+    "en-us": "Confirm",
+  },
+  dialog_cancel: {
+    "pt-br": "Cancelar",
+    "en-us": "Cancel",
+  },
+  dialog_ok: {
+    "pt-br": "Ok",
+    "en-us": "Ok",
+  },
+  dialog_alert_title: {
+    "pt-br": "Aviso",
+    "en-us": "Notice",
+  },
+  confirm_reset_title: {
+    "pt-br": "Resetar jogo",
+    "en-us": "Reset game",
+  },
+  confirm_reset_message: {
+    "pt-br": "Deseja apagar todos os dados e voltar ao padrão?",
+    "en-us": "Delete all data and restore defaults?",
+  },
+  confirm_penalty_title: {
+    "pt-br": "Aplicar penalidade",
+    "en-us": "Apply penalty",
+  },
+  confirm_penalty_message: {
+    "pt-br": "Deseja aplicar penalidade para",
+    "en-us": "Apply penalty to",
+  },
+  confirm_undo_penalty_title: {
+    "pt-br": "Remover penalidade",
+    "en-us": "Remove penalty",
+  },
+  confirm_undo_penalty_message: {
+    "pt-br": "Deseja remover penalidade de",
+    "en-us": "Remove penalty from",
+  },
+  removed_team: {
+    "pt-br": "Time removido",
+    "en-us": "Removed team",
+  },
   start_game: {
     "pt-br": "Iniciar/",
     "en-us": "Start/",
@@ -62,8 +134,24 @@ const intl = {
     "pt-br": "Trocar",
     "en-us": "Turn",
   },
+  pause_resume: {
+    "pt-br": "Pausar/Retomar",
+    "en-us": "Pause/Resume",
+  },
+  toggle_direction: {
+    "pt-br": "Inverter turno",
+    "en-us": "Reverse turn",
+  },
+  penalty_action: {
+    "pt-br": "Aplicar",
+    "en-us": "Apply",
+  },
+  undo_penalty_action: {
+    "pt-br": "Desfazer",
+    "en-us": "Undo",
+  },
   title: {
-    "pt-br": "Relógio de Xadrez com Penalidade",
+    "pt-br": "Relógio de xadrez com penalidade",
     "en-us": "Penalty Chess Clock",
   },
   "": {
@@ -87,6 +175,10 @@ function renderLanguage() {
     } catch (e) {
       // console.error(`Key: ${i}, error = ${e}`)
     }
+  }
+
+  if (typeof window.renderAppText === "function") {
+    window.renderAppText();
   }
 }
 

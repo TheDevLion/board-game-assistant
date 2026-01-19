@@ -5,103 +5,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="title"></title>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" type="image/png" href="shotcut.png">
 </head>
 <body>
-    <header>
+    <header id="settings">
         <div id="flags">
-            <img class="language" onclick="changeLanguage('pt-br')" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/1280px-Flag_of_Brazil.svg.png"/>
-            <img class="language" onclick="changeLanguage('en-us')"src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Flag_of_the_United_States.svg/1280px-Flag_of_the_United_States.svg.png"/>
+            <button class="language-button" data-lang="pt-br" type="button">PT</button>
+            <button class="language-button" data-lang="en-us" type="button">EN</button>
         </div>
-        
-        <h2 id="config_h2"></h2>
 
-        <label>
-            <span id="clock_config_A"></span>
-            <input type="time" id="time-config-teamA"/>
-        </label>
+        <div class="settings-header">
+            <h2 id="config_h2"></h2>
+            <button id="collapse" type="button" aria-expanded="false"></button>
+        </div>
 
-        <br/>
+        <div class="settings-content">
+            <div class="teams-config-header">
+                <p id="teams_config_label"></p>
+                <button id="add_team" type="button"></button>
+            </div>
 
-        <label>
-            <span id="clock_config_B"></span>
-            <input type="time" id="time-config-teamB"/>
-        </label>
+            <div id="team-config-list"></div>
 
-        <br/>
+            <div class="settings-row">
+                <label>
+                    <span id="clock_config_penalty"></span>
+                    <input type="text" id="time-penalty" placeholder="00:00:00"/>
+                </label>
+            </div>
 
-        <label>
-            <span id="clock_config_penalty"></span>
-            <input type="time" id="time-penalty"/>
-        </label>
-
-        <br />
-        <button onclick="resetClockConfigs()" id="clock_config_submit">Aplicar</button>
+            <div class="settings-actions">
+                <button id="next_game" type="button"></button>
+                <button id="reset_game" type="button"></button>
+            </div>
+        </div>
     </header>
-    <button id="collapse" onclick="collapseMenu()">
-        <img id="collapse-img" />
-    </button>
-    
 
-    <div id="container">
+    <main id="main">
+        <section id="board">
+            <div id="teams-area"></div>
 
-        <div class="team-header">            
-            <span id="arrow-A">&#8594;</span>
-            <p id="team_A_name"></p>            
-        </div>
-        <div id="teamA">
-            00:00
-        </div>
+            <div class="controls">
+                <button class="main-buttons" id="start-turn" type="button">
+                    <p id="start_game"></p>
+                    <p id="turn_team"></p>
+                </button>
+                <button class="main-buttons" id="toggle_direction" type="button"></button>
+                <button class="main-buttons" id="pause-resume" type="button">
+                    <p id="pause_resume"></p>
+                </button>
+            </div>
+        </section>
 
-        <div class="penaulty-line">
-            <span id="penalties_A"></span>
-            <span id="penalties_count_A">0</span>
-            <img onclick="penalty('teamA')" src="https://static.vecteezy.com/system/resources/thumbnails/017/172/379/small/warning-message-concept-represented-by-exclamation-mark-icon-exclamation-symbol-in-triangle-png.png"/>            
-            <img onclick="removePenalty('teamA')" src="assets/return.png" id="return-penalty-A" />
-        </div>
-        
-        <!-- <button onclick="handleGameClock()"><img style="width: 70px" src="https://cdn-icons-png.flaticon.com/512/109/109197.png"></button> -->
-        <button class="main-buttons" onclick="handleGameClock()">
-            <p id="start_game"></p>
-            <p id="turn_team"></p>
-        </button>
-        <!-- <button onclick="pauseResumeClock()"><img style="width: 70px" src="https://cdn-icons-png.flaticon.com/512/27/27185.png" /></button> -->
-        <button class="main-buttons" onclick="pauseResumeClock()"><img src="assets/play-pause.png" /></button>
+        <section id="rounds-panel">
+            <div class="rounds-header">
+                <h3 id="rounds_h2"></h3>
+                <button id="toggle_history" type="button"></button>
+            </div>
+            <div class="round-form">
+                <label for="round-winner" id="round_winner_label"></label>
+                <select id="round-winner"></select>
+                <label for="round-note" id="round_note_label"></label>
+                <input id="round-note" type="text" maxlength="120"/>
+                <button id="add_round" type="button"></button>
+            </div>
+            <div id="rounds-history" class="is-hidden"></div>
+        </section>
+    </main>
 
-        <div class="penaulty-line">
-            <span id="penalties_B"></span>
-            <span id="penalties_count_B">0</span>
-            <img onclick="penalty('teamB')" src="https://static.vecteezy.com/system/resources/thumbnails/017/172/379/small/warning-message-concept-represented-by-exclamation-mark-icon-exclamation-symbol-in-triangle-png.png"/>            
-            <img onclick="removePenalty('teamB')" src="assets/return.png" id="return-penalty-B" />
+    <div id="confirm-dialog" class="dialog is-hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <div class="dialog-content">
+            <h4 id="dialog-title"></h4>
+            <p id="dialog-message"></p>
+            <div class="dialog-actions">
+                <button id="dialog-cancel" type="button"></button>
+                <button id="dialog-confirm" type="button"></button>
+            </div>
         </div>
-
-        <div id="teamB">
-            00:00
-        </div>
-
-        <div class="team-header">            
-            <span id="arrow-B">&#8594;</span>
-            <p id="team_B_name"></p>            
-        </div>
-        
     </div>
 
-    <script src="script.js"></script>
     <script src="translate.js"></script>
+    <script src="state.js"></script>
+    <script src="time-utils.js"></script>
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
 </body>
 </html>
-
-<!-- Refatorar lógica JS - OK-->
-<!-- Agregar botões - OK-->
-<!-- Botão de penalidade - OK -->
-<!-- Melhorar ícones dos botões e UX - OK -->
-<!-- Colocar em en/pt - OK -->
-<!-- Colocar regras de zerar o relógio e desabilitar botões - OK -->
-<!-- Colocar contador de penalidades - OK -->
-<!-- Melhorar Ícones - OK -->
-<!-- Colocar ícone shotcut - OK -->
-<!-- Retirar penalidade - OK -->
-<!-- Confirmar penalidades?? -->
-<!-- Habilitar JS ou informativo -->
-<!-- Trocar alert por message box -->
-<!-- Log de 'jogadas' -->
