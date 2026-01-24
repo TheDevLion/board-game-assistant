@@ -1,5 +1,4 @@
-var language = "pt-br";
-// var language = "en-us";
+var language = "en-us";
 
 const intl = {
   config_h2: {
